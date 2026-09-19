@@ -1,0 +1,25 @@
+insert into equipment (category, name, quantity, icon, is_active)
+values
+  ('Plant & Machinery', '100 TPH Mobile Crusher', 'Qty 1', 'Truck', true),
+  ('Plant & Machinery', 'Farana Crane', 'Qty 2', 'Building2', true),
+  ('Plant & Machinery', 'Loader with Backhoe', 'Qty 2', 'HardHat', true),
+  ('Plant & Machinery', 'Tower Crane', 'Qty 1', 'Building2', true),
+  ('Plant & Machinery', 'Trailer', 'Qty 1', 'Truck', true),
+  ('Plant & Machinery', 'Excavator (210)', 'Qty 4', 'HardHat', true),
+  ('Plant & Machinery', 'Rock Breaker', 'Qty 2', 'Wrench', true),
+  ('Plant & Machinery', 'Truck (LMDT)', 'Qty 1', 'Truck', true),
+  ('Plant & Machinery', 'Dumper Truck (HCV)', 'Qty 5', 'Truck', true),
+  ('Plant & Machinery', 'Transit Mixer Truck', 'Qty 5', 'Truck', true),
+  ('Plant & Machinery', 'Concrete Boom Placer', 'Qty 1', 'Factory', true),
+  ('Plant & Machinery', 'Concrete Pump (100 M)', 'Qty 1', 'Factory', true),
+  ('Plant & Machinery', 'Vibratory Roller', 'Qty 2', 'Wrench', true),
+  ('Plant & Machinery', 'Diesel Tanker with Dispenser', 'Qty 1', 'Factory', true),
+  ('Plant & Machinery', 'Pick-up Truck', 'Qty 2', 'Truck', true),
+  ('Plant & Machinery', 'Bolero/LMV', 'Qty 3', 'Truck', true),
+  ('Plant & Machinery', 'Diesel Generators', 'Qty 2', 'Factory', true),
+  ('Tools & Tackles', 'Bar Bending Machine', 'Qty 6', 'Wrench', true),
+  ('Tools & Tackles', 'Bar Cutting Machine', 'Qty 6', 'Wrench', true),
+  ('Tools & Tackles', 'Scaffolding (Cuplocks, Ledgers, Jacks, etc.)', '800 MT', 'Building2', true),
+  ('Tools & Tackles', 'De-watering Pumps (Diesel, Petrol & Electrical)', 'Qty 18', 'Droplets', true),
+  ('Tools & Tackles', 'Survey Equipment (Total Station)', 'Qty 3', 'Compass', true)
+on conflict (name, category) do nothing;
