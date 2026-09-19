@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, CalendarRange, MapPin, Users } from 'lucide-react'
+import { ArrowLeft, CalendarRange, HardHat, MapPin, Users } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import p1 from '../assets/projects/p1 (1).jpg'
 import { fetchProjectBySlug } from '../lib/supabase'
@@ -88,6 +88,7 @@ export default function ProjectDetailPage() {
 
             <div className="space-y-3 text-sm text-slate-600">
               <div className="flex items-center gap-3"><Users size={18} className="text-sand" /> <span><strong className="text-navy">Client:</strong> {project.client_name || 'Project Client'}</span></div>
+              <div className="flex items-center gap-3"><HardHat size={18} className="text-sand" /> <span><strong className="text-navy">Project:</strong> {project.project || project.location || 'India'}</span></div>
               <div className="flex items-center gap-3"><MapPin size={18} className="text-sand" /> <span><strong className="text-navy">Location:</strong> {project.location || 'India'}</span></div>
               <div className="flex items-center gap-3"><CalendarRange size={18} className="text-sand" /> <span><strong className="text-navy">Year:</strong> {project.year || 'N/A'}</span></div>
             </div>

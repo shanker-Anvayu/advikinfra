@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowRight, Factory, MapPinned } from 'lucide-react'
+import { ArrowRight, Factory, HardHat, MapPinned } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
@@ -149,6 +149,7 @@ export default function ProjectsPage() {
                   <h3 className="text-2xl font-bold text-navy">{project.project_name}</h3>
                   <div className="mt-3 grid gap-3 text-sm text-slate-600 md:grid-cols-2">
                     <div className="flex items-start gap-2"><Factory size={16} className="mt-1 text-sand" /><span><strong className="text-navy">Client:</strong> {project.client_name}</span></div>
+                    <div className="flex items-start gap-2"><HardHat size={16} className="mt-1 text-sand" /><span><strong className="text-navy">Project:</strong> {project.project || project.location}</span></div>
                     <div className="flex items-start gap-2"><MapPinned size={16} className="mt-1 text-sand" /><span><strong className="text-navy">Location:</strong> {project.location}</span></div>
                     <div className="flex items-start gap-2"><ArrowRight size={16} className="mt-1 text-sand" /><span><strong className="text-navy">Year:</strong> {project.year}</span></div>
                   </div>
