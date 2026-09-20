@@ -475,7 +475,7 @@ const rawProjectOverviewData = [
     location: 'Southern Railway',
     year: '2025',
     description: 'Railway drainage and utility related civil works for effective site drainage and access support.',
-    category: 'Civil Construction Works',
+    category: 'Railway',
     is_featured: false,
     is_ongoing: false,
     image_url: p12,
