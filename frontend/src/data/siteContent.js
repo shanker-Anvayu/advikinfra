@@ -31,10 +31,10 @@ export const companyProfile = {
   location: 'India',
   registeredOffice:
     'FLAT NO.401/A, 6-3-853/1, MERIDIAN PLAZA, AMEERPET, HYDERABAD - 500016, Telangana, India.',
-  emails: ['advkinfra68@gmail.com', 'projectsadvik@gmail.com'],
+  emails: ['advikinfra68@gmail.com', 'projectsadvik@gmail.com'],
   phones: ['+91 98666 66120', '+91 97423 45555'],
   websites: ['www.adhvikinfra.com', 'www.adhvikinfra.in'],
-  email: 'advkinfra68@gmail.com',
+  email: 'advikinfra68@gmail.com',
   phone: '+91 98666 66120',
   futureOutlook:
     'Adhvik Infra Projects Pvt Ltd aims to expand its operational capabilities in specialized infrastructure projects, while adopting advanced technologies and sustainable practices to enhance efficiency and quality.',

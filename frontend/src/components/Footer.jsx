@@ -33,7 +33,7 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-slate-300">
             <li><a href="tel:+919866666120" className="inline-flex items-center gap-2 hover:text-white"><Phone size={16} className="text-sand" /> +91 98666 66120</a></li>
             <li><a href="tel:+919742345555" className="inline-flex items-center gap-2 hover:text-white"><Phone size={16} className="text-sand" /> +91 97423 45555</a></li>
-            <li><a href="mailto:advkinfra68@gmail.com" className="inline-flex items-center gap-2 hover:text-white"><Mail size={16} className="text-sand" /> advkinfra68@gmail.com</a></li>
+            <li><a href="mailto:advikinfra68@gmail.com" className="inline-flex items-center gap-2 hover:text-white"><Mail size={16} className="text-sand" /> advikinfra68@gmail.com</a></li>
             <li><a href="mailto:projectsadvik@gmail.com" className="inline-flex items-center gap-2 hover:text-white"><Mail size={16} className="text-sand" /> projectsadvik@gmail.com</a></li>
           </ul>
         </div>

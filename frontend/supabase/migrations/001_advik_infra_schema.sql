@@ -304,7 +304,7 @@ INSERT INTO public.company_info (
   'PAN-India Operational Capability',
   'India',
   'FLAT NO.401/A, 6-3-853/1, MERIDIAN PLAZA, AMEERPET, HYDERABAD - 500016, Telangana, India.',
-  'advkinfra68@gmail.com',
+  'advikinfra68@gmail.com',
   'projectsadvik@gmail.com',
   '+91 98666 66120',
   '+91 97423 45555',
