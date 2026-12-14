@@ -78,7 +78,6 @@ export default function GalleryViewport({ photos, caption }) {
             <div className="font-mono text-xs tracking-[0.2em] text-white/70">
               <span className="text-ember">{pad(index + 1)}</span> / {pad(photos.length)}
             </div>
-            <p className="mt-2 max-w-xl truncate text-sm font-medium text-white md:text-base">{photo.alt}</p>
           </div>
           <div className="flex shrink-0 gap-2">
             <button

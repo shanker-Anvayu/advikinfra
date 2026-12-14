@@ -2,10 +2,14 @@ import { useEffect, useState } from 'react'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import advikInfraLogo from '../assets/advik-infra-logo.png'
 import { EASE_IN_OUT, EASE_OUT } from './motion/hooks'
-import { PRELOADER_DRAW, PRELOADER_SPLIT, markPreloaderSeen } from './motion/preloaderState'
+import { PRELOADER_DRAW, PRELOADER_SPLIT } from './motion/preloaderState'
 
 const DRAW = PRELOADER_DRAW
 const SPLIT = PRELOADER_SPLIT
+const FRAME_DRAW = 0.55 // laser lines finish by ~0.7s
+const LOGO_IN = 0.4 // logo plate starts to reveal
+const SWEEP_START = 0.6
+const SWEEP = DRAW - SWEEP_START // copper sweep ends as the split begins
 
 const frameLines = [
   'M 8 30 L 8 8 L 30 8',
@@ -38,7 +42,6 @@ export default function Preloader({ onDone }) {
   const counter = useTransform(progress, (value) => `${String(Math.round(value)).padStart(3, '0')}%`)
 
   useEffect(() => {
-    markPreloaderSeen()
     const controls = animate(progress, 100, { duration: DRAW, ease: EASE_OUT })
     const timer = window.setTimeout(() => {
       setGone(true)
@@ -78,15 +81,21 @@ export default function Preloader({ onDone }) {
                 strokeLinecap="square"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.26, delay: index * 0.02, ease: EASE_OUT }}
+                transition={{ duration: FRAME_DRAW, delay: index * 0.02, ease: EASE_OUT }}
               />
             ))}
           </svg>
-          <div className="relative mx-auto my-[7%] w-[84%] rounded-md bg-white px-[6%] py-[5%]">
+          <motion.div
+            className="relative mx-auto my-[7%] w-[84%] rounded-md bg-white px-[6%] py-[5%]"
+            initial={{ opacity: 0, scale: 0.96, clipPath: 'inset(0% 0% 100% 0%)' }}
+            animate={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+            transition={{ duration: 0.5, delay: LOGO_IN, ease: EASE_OUT }}
+          >
+            <div className="relative">
             <img src={advikInfraLogo} alt="" className="relative h-auto w-full" />
-            {/* Molten copper sweep, masked to the logo's own pixels. */}
+            {/* Molten copper sweep, masked to the logo's own pixels (same box as the image). */}
             <motion.div
-              className="absolute inset-x-[6%] inset-y-[5%]"
+              className="absolute inset-0"
               style={{
                 WebkitMaskImage: `url(${advikInfraLogo})`,
                 maskImage: `url(${advikInfraLogo})`,
@@ -98,10 +107,11 @@ export default function Preloader({ onDone }) {
                 className="h-full w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,170,90,0.95),#EA580C,transparent)]"
                 initial={{ x: '-120%' }}
                 animate={{ x: '320%' }}
-                transition={{ duration: 0.34, delay: 0.06, ease: 'easeInOut' }}
+                transition={{ duration: SWEEP, delay: SWEEP_START, ease: 'easeInOut' }}
               />
             </motion.div>
-          </div>
+            </div>
+          </motion.div>
         </div>
 
         <motion.div className="absolute bottom-[max(2rem,env(safe-area-inset-bottom))] left-6 font-mono text-[11px] tracking-[0.3em] text-white/45">

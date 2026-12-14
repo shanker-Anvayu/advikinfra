@@ -36,7 +36,7 @@ function Panel({ service, index, photo, isActive, progress, reduce, onActivate }
         type="button"
         aria-expanded={isActive}
         onClick={() => onActivate(index)}
-        className="relative grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-6 text-left md:grid-cols-[80px_1fr_1fr_auto] md:gap-8 md:py-8"
+        className="relative grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-6 text-left md:grid-cols-[80px_1fr_1fr_auto] md:gap-8 md:py-8 lg:grid-cols-[64px_1fr_auto]"
       >
         <span className={`font-mono text-sm tracking-[0.2em] transition-colors ${isActive ? 'text-ember' : 'text-black/40'}`}>0{index + 1}</span>
         <motion.span
@@ -45,7 +45,7 @@ function Panel({ service, index, photo, isActive, progress, reduce, onActivate }
         >
           {service.title}
         </motion.span>
-        <span className="hidden text-sm leading-6 text-slate-600 md:block">{service.short}</span>
+        <span className="hidden text-sm leading-6 text-slate-600 md:block lg:hidden">{service.short}</span>
         <span className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 ${isActive ? 'rotate-45 border-ember bg-ember text-white' : 'border-black/15 text-ink'}`}>
           <Plus size={18} />
         </span>
@@ -61,17 +61,17 @@ function Panel({ service, index, photo, isActive, progress, reduce, onActivate }
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.5, ease: EASE_OUT }}
           >
-            <div className="grid gap-6 pb-8 md:grid-cols-[80px_1fr_1fr] md:gap-8">
+            <div className="grid gap-6 pb-8 md:grid-cols-[80px_1fr_1fr] md:gap-8 lg:grid-cols-[64px_1fr]">
               <span className="hidden md:block" />
               <div>
-                <p className="text-sm leading-6 text-slate-600 md:hidden">{service.short}</p>
+                <p className="text-sm leading-6 text-slate-600 md:hidden lg:block">{service.short}</p>
                 <ul className="mt-4 space-y-3 md:mt-0">
                   {service.bullets.map((bullet, bulletIndex) => (
                     <motion.li
                       key={bullet}
                       className="flex items-center gap-3 text-base font-medium text-ink"
-                      initial={reduce ? false : { opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
+                      initial={reduce ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4, delay: 0.12 + bulletIndex * 0.07, ease: EASE_OUT }}
                     >
                       <span className="h-px w-6 bg-ember" />
@@ -82,12 +82,21 @@ function Panel({ service, index, photo, isActive, progress, reduce, onActivate }
               </div>
               {photo && (
                 <motion.div
-                  className="h-44 overflow-hidden rounded-2xl md:h-52"
-                  initial={reduce ? false : { clipPath: 'inset(0% 100% 0% 0%)' }}
+                  className="h-44 overflow-hidden rounded-2xl md:h-52 lg:hidden"
+                  initial={reduce ? false : { clipPath: 'inset(0% 0% 100% 0%)' }}
                   animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-                  transition={{ duration: 0.7, delay: 0.1, ease: EASE_IN_OUT }}
+                  transition={{ duration: 0.75, delay: 0.1, ease: EASE_IN_OUT }}
                 >
-                  <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover" loading="lazy" decoding="async" />
+                  <motion.img
+                    src={photo.src}
+                    alt={photo.alt}
+                    className="h-full w-full object-cover"
+                    initial={reduce ? false : { scale: 1.06 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 1.1, ease: EASE_OUT }}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </motion.div>
               )}
             </div>
@@ -100,6 +109,47 @@ function Panel({ service, index, photo, isActive, progress, reduce, onActivate }
           <motion.div className="h-full origin-left bg-ember" style={{ scaleX: reduce ? 1 : progress }} />
         </div>
       )}
+    </div>
+  )
+}
+
+const pad = (n) => String(n).padStart(2, '0')
+
+/** Fixed frame: the active capability's photo arrives with a top-to-bottom shutter and a scale settle. */
+function PhotoFrame({ photos, active, reduce }) {
+  const photo = photos[active]
+  if (!photo) return null
+  return (
+    <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem]" style={{ backgroundColor: '#050505' }}>
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={photo.src}
+          className="absolute inset-0"
+          initial={reduce ? { opacity: 0 } : { clipPath: 'inset(0% 0% 100% 0%)' }}
+          animate={reduce ? { opacity: 1 } : { clipPath: 'inset(0% 0% 0% 0%)' }}
+          exit={{ opacity: 1, transition: { duration: 0.8 } }}
+          transition={{ duration: reduce ? 0.2 : 0.8, ease: EASE_IN_OUT }}
+        >
+          <motion.img
+            src={photo.src}
+            alt={photo.alt}
+            className="h-full w-full object-cover"
+            initial={reduce ? false : { scale: 1.06 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.2, ease: EASE_OUT }}
+            decoding="async"
+          />
+        </motion.div>
+      </AnimatePresence>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-4 border border-white/20">
+        {['left-0 top-0 border-l-2 border-t-2', 'right-0 top-0 border-r-2 border-t-2', 'bottom-0 left-0 border-b-2 border-l-2', 'bottom-0 right-0 border-b-2 border-r-2'].map((corner) => (
+          <span key={corner} className={`absolute h-5 w-5 border-ember ${corner}`} />
+        ))}
+      </div>
+      <span aria-hidden="true" className="absolute bottom-7 left-8 font-mono text-xs tracking-[0.2em] text-white">
+        <span className="text-ember">{pad(active + 1)}</span> / {pad(photos.length)}
+      </span>
     </div>
   )
 }
@@ -138,7 +188,8 @@ export default function CapabilityPanels({ services, photos }) {
   }
 
   return (
-    <div ref={ref} onPointerLeave={(event) => event.pointerType === 'mouse' && setPaused(false)}>
+    <div ref={ref} className="lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-start lg:gap-14">
+      <div onPointerLeave={(event) => event.pointerType === 'mouse' && setPaused(false)}>
       {services.map((service, index) => (
         <Panel
           key={service.title}
@@ -151,6 +202,10 @@ export default function CapabilityPanels({ services, photos }) {
           onActivate={activate}
         />
       ))}
+      </div>
+      <div className="sticky top-28 hidden lg:block">
+        <PhotoFrame photos={photos} active={active} reduce={reduce} />
+      </div>
     </div>
   )
 }
