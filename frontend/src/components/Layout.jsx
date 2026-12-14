@@ -76,7 +76,7 @@ export default function Layout() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-obsidian text-charcoal">
+      <div className="min-h-screen bg-obsidian text-charcoal" style={{ backgroundColor: '#05070B' }}>
         {showPreloader && <Preloader onDone={hidePreloader} />}
         <Navbar />
         {/* Content panel lifts away at the end of the page to unveil the sticky footer curtain beneath it. */}

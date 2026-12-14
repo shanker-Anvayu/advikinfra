@@ -18,7 +18,7 @@ export default function PageHero({ title, description, breadcrumb = 'Home', imag
   const long = String(title || '').length > 48
 
   return (
-    <section className="relative isolate overflow-hidden bg-obsidian pb-16 pt-36 text-white md:pb-24 md:pt-44">
+    <section className="relative isolate overflow-hidden bg-obsidian pb-16 pt-36 text-white md:pb-24 md:pt-44" style={{ backgroundColor: '#05070B' }}>
       <motion.div className="absolute inset-0" style={isDesktop && !reduce ? { y: imageY } : undefined}>
         <img src={image.src} alt="" className="h-full w-full object-cover opacity-45 animate-slow-zoom" decoding="async" />
       </motion.div>

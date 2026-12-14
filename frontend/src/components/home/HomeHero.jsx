@@ -42,7 +42,7 @@ export default function HomeHero() {
   const motionOn = isDesktop && !reduce
 
   return (
-    <section className="relative isolate flex min-h-[100dvh] flex-col overflow-hidden bg-obsidian text-white [@media(min-width:1024px)_and_(min-height:760px)]:sticky [@media(min-width:1024px)_and_(min-height:760px)]:top-0 [@media(min-width:1024px)_and_(min-height:760px)]:h-[100dvh]">
+    <section className="relative isolate flex min-h-[100dvh] flex-col overflow-hidden bg-obsidian text-white [@media(min-width:1024px)_and_(min-height:760px)]:sticky [@media(min-width:1024px)_and_(min-height:760px)]:top-0 [@media(min-width:1024px)_and_(min-height:760px)]:h-[100dvh]" style={{ backgroundColor: '#05070B' }}>
       <motion.div className="absolute inset-0 will-change-transform" style={motionOn ? { y: imageY } : undefined}>
         <img
           src={sitePhotos.heroArch.src}

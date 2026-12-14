@@ -39,7 +39,7 @@ export default function IndiaMapStage() {
   const counterProgress = useTransform(scrollYProgress, [0.5, 0.9], [0, 1])
 
   return (
-    <section ref={ref} className="relative z-10 h-[170vh] bg-obsidian md:h-[180vh]" aria-label="Company at a glance">
+    <section ref={ref} className="relative z-10 h-[170vh] bg-obsidian md:h-[180vh]" style={{ backgroundColor: '#05070B' }} aria-label="Company at a glance">
       <div className="sticky top-0 h-[100dvh] overflow-hidden">
         {/* Isometric terrain lines */}
         <motion.div

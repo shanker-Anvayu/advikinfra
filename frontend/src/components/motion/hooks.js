@@ -26,3 +26,20 @@ export const EnterDelayContext = createContext(0)
 export function useEnterDelay() {
   return useContext(EnterDelayContext)
 }
+
+const subscribeQuery = (query) => (callback) => {
+  const media = window.matchMedia(query)
+  media.addEventListener('change', callback)
+  return () => media.removeEventListener('change', callback)
+}
+const subscribers = new Map()
+
+/** Live result of a CSS media query (false during non-browser rendering). */
+export function useMediaQuery(query) {
+  if (!subscribers.has(query)) subscribers.set(query, subscribeQuery(query))
+  return useSyncExternalStore(
+    subscribers.get(query),
+    () => window.matchMedia(query).matches,
+    () => false,
+  )
+}

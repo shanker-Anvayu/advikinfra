@@ -10,6 +10,7 @@ import IndiaMapStage from '../components/home/IndiaMapStage'
 import ProjectShowcase from '../components/home/ProjectShowcase'
 import CapabilityPanels from '../components/home/CapabilityPanels'
 import ApproachSpine from '../components/home/ApproachSpine'
+import GalleryViewport from '../components/home/GalleryViewport'
 import VelocityTicker from '../components/motion/VelocityTicker'
 import CountUp from '../components/motion/CountUp'
 import { ClipReveal, DrawCheck, Reveal, Stagger, StaggerItem } from '../components/motion/Reveal'
@@ -104,34 +105,18 @@ function WhoWeAre() {
 }
 
 function Gallery() {
-  const spans = [
-    'md:col-span-7 md:row-span-2 h-72 md:h-full',
-    'md:col-span-5 h-60 md:h-72',
-    'md:col-span-5 h-60 md:h-72',
-    'md:col-span-4 h-60 md:h-80',
-    'md:col-span-4 h-60 md:h-80',
-    'md:col-span-4 h-60 md:h-80',
-  ]
   return (
-    <section className="bg-concrete py-24 md:py-32">
+    <section className="py-24 md:py-32" style={{ backgroundColor: '#F4F3EF' }}>
       <div className="section-shell">
-        <Reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <Reveal className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="eyebrow mb-4 text-ember">Project gallery</div>
-            <h2 className="display-lg text-ink">Infrastructure in motion</h2>
+            <h2 className="display-lg" style={{ color: '#050505' }}>Infrastructure in motion</h2>
           </div>
-          <span aria-hidden="true" className="font-mono text-xs tracking-[0.2em] text-black/45">NTPC TTPS · TALCHER · ODISHA</span>
         </Reveal>
-        <div className="grid gap-4 md:grid-cols-12">
-          {galleryPhotos.map((photo, index) => (
-            <ClipReveal key={photo.src} className={`group relative overflow-hidden rounded-3xl bg-black/5 ${spans[index]}`} delay={index * 0.07}>
-              <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" decoding="async" />
-              <span aria-hidden="true" className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-white">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-            </ClipReveal>
-          ))}
-        </div>
+        <Reveal delay={0.1}>
+          <GalleryViewport photos={galleryPhotos} caption="NTPC TTPS · TALCHER · ODISHA" />
+        </Reveal>
       </div>
     </section>
   )
