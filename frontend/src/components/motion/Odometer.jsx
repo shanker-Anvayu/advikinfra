@@ -1,12 +1,22 @@
 import { motion, useTransform } from 'motion/react'
 
-const SCRAMBLE = ['#', '/', '0', '7', 'X', '4', '+', '9']
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
-function Column({ glyphs, progress, range }) {
+/** Clean letter run that lands on `char`: the five letters before it in the alphabet (wrapping). */
+const letterRun = (char) => {
+  const upper = char.toUpperCase()
+  const at = ALPHABET.indexOf(upper)
+  const run = Array.from({ length: 5 }, (_, n) => ALPHABET[(at - 5 + n + 26) % 26])
+  return [...run, char]
+}
+
+function Column({ glyphs, final, progress, range }) {
   const y = useTransform(progress, range, ['0em', `-${glyphs.length - 1}em`], { clamp: true })
   return (
-    <span className="inline-block h-[1em] overflow-hidden align-top leading-none">
-      <motion.span className="flex flex-col" style={{ y }}>
+    // The invisible final glyph sizes the column, so spacing matches static text exactly.
+    <span className="relative inline-block h-[1em] overflow-hidden align-top leading-none">
+      <span className="invisible">{final}</span>
+      <motion.span className="absolute inset-x-0 top-0 flex flex-col items-center" style={{ y }}>
         {glyphs.map((glyph, index) => (
           <span key={index} className="block h-[1em] leading-none">
             {glyph}
@@ -18,9 +28,9 @@ function Column({ glyphs, progress, range }) {
 }
 
 /**
- * Slot-machine counter scrubbed by a 0→1 progress value. Digits spin through a full turn and land on
- * their value; letters flicker through scramble glyphs. Columns land left to right.
- * Screen readers get the final string; `static` renders it plainly (reduced motion).
+ * Slot-machine counter scrubbed by a 0→1 progress value. Digits spin a full turn and land on their
+ * value; letters roll through clean uppercase letters only. Screen readers get the final string;
+ * `isStatic` renders it plainly (reduced motion).
  */
 export default function Odometer({ value, progress, start = 0, end = 1, isStatic = false, className = '' }) {
   const text = String(value)
@@ -40,7 +50,7 @@ export default function Odometer({ value, progress, start = 0, end = 1, isStatic
             const digit = Number(char)
             glyphs = [...Array.from({ length: 10 }, (_, n) => String(n)), ...Array.from({ length: digit + 1 }, (_, n) => String(n))]
           } else if (/[A-Za-z]/.test(char)) {
-            glyphs = [...SCRAMBLE.slice(index % 3, (index % 3) + 5), char]
+            glyphs = letterRun(char)
           } else {
             return (
               <span key={index} className="inline-block leading-none">
@@ -48,7 +58,7 @@ export default function Odometer({ value, progress, start = 0, end = 1, isStatic
               </span>
             )
           }
-          return <Column key={index} glyphs={glyphs} progress={progress} range={[from, to]} />
+          return <Column key={index} glyphs={glyphs} final={char} progress={progress} range={[from, to]} />
         })}
       </span>
     </span>

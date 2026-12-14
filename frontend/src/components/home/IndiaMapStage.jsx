@@ -2,27 +2,11 @@ import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import Odometer from '../motion/Odometer'
 import { stats } from '../../data/siteContent'
+import { INDIA_PATH, INDIA_VIEW_H, INDIA_VIEW_W, projectLonLat } from './indiaOutline'
 
-// Simplified India outline (lon, lat), projected linearly: 20 SVG units per degree.
-const OUTLINE = [
-  [74.6, 37.0], [75.9, 36.6], [77.8, 35.5], [79.2, 34.4], [78.8, 32.6], [79.4, 31.0], [80.6, 30.3], [81.2, 30.0],
-  [82.6, 29.3], [84.2, 28.3], [85.8, 27.4], [87.4, 26.5], [88.1, 26.6], [88.2, 27.9], [88.9, 27.4], [89.8, 26.8],
-  [92.0, 26.9], [92.1, 27.8], [93.6, 28.6], [94.8, 29.3], [96.2, 29.4], [97.3, 28.2], [96.2, 27.3], [95.3, 26.7],
-  [94.7, 25.4], [94.3, 24.0], [93.4, 23.9], [92.8, 22.2], [92.3, 23.6], [91.6, 24.1], [91.9, 25.1], [90.3, 25.2],
-  [89.9, 25.6], [88.6, 24.4], [88.8, 23.3], [89.0, 21.8], [87.9, 21.6], [87.0, 21.4], [86.6, 20.2], [85.3, 19.5],
-  [84.2, 18.3], [83.1, 17.4], [82.3, 16.6], [81.2, 16.2], [80.3, 15.6], [80.1, 13.6], [79.9, 11.6], [79.8, 10.3],
-  [79.2, 9.6], [78.4, 9.0], [77.5, 8.1], [76.7, 8.8], [76.2, 10.0], [75.7, 11.5], [74.8, 13.2], [74.2, 14.9],
-  [73.5, 16.6], [73.0, 18.6], [72.8, 20.4], [72.7, 21.4], [72.2, 21.2], [70.8, 20.7], [69.2, 22.3], [69.8, 22.9],
-  [68.4, 23.6], [69.3, 24.3], [70.9, 24.5], [70.3, 25.7], [69.6, 26.9], [70.7, 28.0], [72.0, 29.0], [73.4, 29.9],
-  [74.5, 30.9], [74.6, 32.0], [75.2, 32.6], [74.3, 33.3], [73.9, 34.4], [74.6, 37.0],
-]
-const LON0 = 67
-const LAT0 = 38
-const UNIT = 20
-const VIEW_W = 32 * UNIT
-const VIEW_H = 31 * UNIT
-const project = ([lon, lat]) => [(lon - LON0) * UNIT, (LAT0 - lat) * UNIT]
-const INDIA_PATH = `${OUTLINE.map((point, index) => `${index ? 'L' : 'M'}${project(point).map((n) => n.toFixed(1)).join(' ')}`).join(' ')} Z`
+const VIEW_W = INDIA_VIEW_W
+const VIEW_H = INDIA_VIEW_H
+const project = projectLonLat
 
 // Sites drawn from the project record (registered office first).
 const SITES = [
@@ -69,7 +53,7 @@ export default function IndiaMapStage() {
           <div className="relative mx-auto h-[46dvh] w-full max-w-[520px] lg:h-[78dvh] lg:max-w-none lg:flex-[1.1]">
             <motion.svg
               viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-              className="absolute inset-0 h-full w-full overflow-visible will-change-transform"
+              className="absolute inset-0 h-full w-full overflow-visible"
               style={reduce ? undefined : { scale: mapScale, transformOrigin: ORIGIN }}
               aria-hidden="true"
             >
@@ -80,7 +64,7 @@ export default function IndiaMapStage() {
               </defs>
               <path d={INDIA_PATH} fill="#EA580C" />
               <motion.path d={INDIA_PATH} fill="url(#iso-hatch)" style={{ opacity: reduce ? 0.55 : hatchOpacity }} />
-              <path d={INDIA_PATH} fill="none" stroke="#FDBA74" strokeOpacity="0.6" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+              <path d={INDIA_PATH} fill="none" stroke="#FDBA74" strokeOpacity="0.7" strokeWidth="1.2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
               <motion.g style={{ opacity: reduce ? 1 : pinsOpacity }}>
                 {SITES.map(([x, y], index) => (
                   <g key={`${x}-${y}`}>
@@ -114,7 +98,7 @@ export default function IndiaMapStage() {
                   <span aria-hidden="true" className="mr-2 text-ember">0{index + 1}</span>
                   {stat.label}
                 </dt>
-                <dd className="font-display text-[clamp(2.4rem,6.2vw,5.25rem)] font-extrabold uppercase leading-none tracking-tight text-white">
+                <dd className={`font-display text-[clamp(2.4rem,6.2vw,5.25rem)] font-extrabold uppercase leading-none ${String(stat.value).length > 6 ? 'tracking-[-0.045em]' : 'tracking-tight'} text-white`}>
                   <Odometer value={stat.value} progress={counterProgress} start={index * 0.12} end={0.55 + index * 0.12} isStatic={reduce} />
                 </dd>
               </div>

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, animate, motion, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import { Plus } from 'lucide-react'
 import { EASE_IN_OUT, EASE_OUT } from '../motion/hooks'
+import SpotlightLayers from '../motion/Spotlight'
+import { useSpotlight } from '../motion/useSpotlight'
 
 const CYCLE_SECONDS = 5.5
 
@@ -9,16 +11,14 @@ function Panel({ service, index, photo, isActive, progress, reduce, onActivate }
   const pointerX = useMotionValue(0.5)
   const pointerY = useMotionValue(0.5)
   const magnetX = useSpring(useTransform(pointerX, [0, 1], [-14, 14]), { stiffness: 200, damping: 20 })
-  const glow = useTransform(
-    [pointerX, pointerY],
-    ([x, y]) => `radial-gradient(420px circle at ${x * 100}% ${y * 100}%, rgba(234,88,12,0.12), transparent 60%)`,
-  )
+  const spotlight = useSpotlight(320)
 
   const handleMove = (event) => {
     if (event.pointerType !== 'mouse') return
     const rect = event.currentTarget.getBoundingClientRect()
     pointerX.set((event.clientX - rect.left) / rect.width)
     pointerY.set((event.clientY - rect.top) / rect.height)
+    spotlight.handlers.onPointerMove(event)
   }
 
   return (
@@ -26,9 +26,12 @@ function Panel({ service, index, photo, isActive, progress, reduce, onActivate }
       className="group relative border-t border-black/10 last:border-b"
       onPointerEnter={(event) => event.pointerType === 'mouse' && onActivate(index)}
       onPointerMove={handleMove}
-      onPointerLeave={() => pointerX.set(0.5)}
+      onPointerLeave={() => {
+        pointerX.set(0.5)
+        spotlight.handlers.onPointerLeave()
+      }}
     >
-      {!reduce && <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: glow }} />}
+      <SpotlightLayers spotlight={spotlight} radius="rounded-none" tone="light" />
       <button
         type="button"
         aria-expanded={isActive}

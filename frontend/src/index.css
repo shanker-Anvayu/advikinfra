@@ -58,6 +58,11 @@ textarea {
 .rounded-sm { border-radius: 0.2rem !important; }
 
 @layer components {
+  /* Dark-surface rendering of the unchanged logo file: navy lettering reads light, the copper mark keeps its hue. */
+  .logo-on-dark {
+    filter: invert(1) hue-rotate(180deg) brightness(1.08);
+  }
+
   .section-shell {
     @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
   }

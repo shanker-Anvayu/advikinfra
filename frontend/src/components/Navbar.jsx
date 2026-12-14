@@ -50,8 +50,12 @@ export default function Navbar() {
       <ScrollProgress />
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
         <div className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-white/15 bg-black/85 p-1.5 pl-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.35)] backdrop-blur-md">
-          <Link to="/" className="flex shrink-0 items-center rounded-full bg-white px-3.5 py-1.5 sm:px-4" aria-label="Adhvik Infra Projects home">
-            <img src={advikInfraLogo} alt="Adhvik Infra Projects Pvt Ltd" className="h-7 w-auto max-w-[150px] object-contain sm:h-8 sm:max-w-[170px]" />
+          <Link
+            to="/"
+            className="group flex shrink-0 items-center rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors hover:border-ember/40 sm:px-4"
+            aria-label="Adhvik Infra Projects home"
+          >
+            <img src={advikInfraLogo} alt="Adhvik Infra Projects Pvt Ltd" className="logo-on-dark h-7 w-auto max-w-[150px] object-contain sm:h-8 sm:max-w-[170px]" />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex">
