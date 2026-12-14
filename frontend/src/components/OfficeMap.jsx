@@ -27,10 +27,10 @@ export default function OfficeMap() {
     <div>
       <div
         ref={frameRef}
-        className="relative h-[320px] w-full overflow-hidden rounded-md border border-slate-200 bg-slate-100 sm:h-[360px]"
+        className="relative h-[320px] w-full overflow-hidden rounded-xl border border-white/10 bg-obsidian sm:h-[360px]"
       >
         {/* Blueprint placeholder with a dropping pin, shown until the live map irises open. */}
-        <div aria-hidden="true" className="absolute inset-0 bg-[#F8F7F4] bg-hero-grid bg-[size:28px_28px]">
+        <div aria-hidden="true" className="absolute inset-0 bg-obsidian bg-blueprint bg-[size:28px_28px]">
           <div className="absolute inset-0 flex items-center justify-center">
             <motion.div
               className="flex flex-col items-center text-sand"
@@ -40,7 +40,7 @@ export default function OfficeMap() {
             >
               <MapPin size={34} strokeWidth={2.2} />
               <motion.span
-                className="mt-1 h-1.5 w-6 rounded-full bg-[#252525]/20"
+                className="mt-1 h-1.5 w-6 rounded-full bg-white/20"
                 initial={reduce ? false : { scaleX: 0.3 }}
                 animate={inView ? { scaleX: 1 } : undefined}
                 transition={{ type: 'spring', stiffness: 260, damping: 14 }}
@@ -72,7 +72,7 @@ export default function OfficeMap() {
         href={mapLinkUrl}
         target="_blank"
         rel="noreferrer"
-        className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-navy"
+        className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-current"
       >
         <MapPin size={15} className="text-sand" /> <span className="link-underline">Open in Google Maps</span>
       </a>

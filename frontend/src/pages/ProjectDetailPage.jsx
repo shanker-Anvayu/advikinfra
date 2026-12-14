@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero'
 import p1 from '../assets/projects/p1 (1).jpg'
 import { fetchProjectBySlug } from '../lib/supabase'
 import { projectOverviewData } from '../data/siteContent'
+import { projectPhoto } from '../data/sitePhotos'
 import { ClipReveal, Reveal, SettleImage, Stagger, StaggerItem } from '../components/motion/Reveal'
 
 export default function ProjectDetailPage() {
@@ -44,7 +45,7 @@ export default function ProjectDetailPage() {
 
   if (loading) {
     return (
-      <div className="section-shell py-20">
+      <div className="section-shell pb-20 pt-36">
         <div className="animate-pulse rounded-3xl border border-slate-200 bg-slate-100 p-8">
           <div className="h-12 w-1/3 rounded bg-slate-200" />
           <div className="mt-6 h-72 rounded-2xl bg-slate-200" />
@@ -55,7 +56,7 @@ export default function ProjectDetailPage() {
 
   if (!project) {
     return (
-      <div className="section-shell py-20 text-center">
+      <div className="section-shell pb-20 pt-36 text-center">
         <h1 className="text-3xl font-black text-navy">Project not found</h1>
         <Link to="/projects" className="mt-6 inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white">
           <ArrowLeft size={16} /> Back to projects
@@ -66,7 +67,7 @@ export default function ProjectDetailPage() {
 
   return (
     <>
-      <PageHero title={project.project_name || project.title} description={project.scope_of_work || project.description} breadcrumb="Projects" />
+      <PageHero title={project.project_name || project.title} description={project.scope_of_work || project.description} breadcrumb="Projects" image={projectPhoto(project, defaultProjectImage)} />
 
       <section className="section-shell py-16 md:py-20">
         {error && <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</div>}
@@ -74,8 +75,8 @@ export default function ProjectDetailPage() {
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <ClipReveal className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
             <SettleImage
-              src={project.image || project.image_url || defaultProjectImage}
-              alt={project.project_name || project.title}
+              src={projectPhoto(project, defaultProjectImage).src}
+              alt={projectPhoto(project, defaultProjectImage).alt}
               className="h-[420px] w-full object-cover"
               decoding="async"
             />

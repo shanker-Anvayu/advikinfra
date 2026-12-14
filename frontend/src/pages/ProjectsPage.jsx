@@ -10,6 +10,8 @@ import TabBar from '../components/motion/TabBar'
 import AutoHeight from '../components/motion/AutoHeight'
 import { Reveal } from '../components/motion/Reveal'
 import { EASE_OUT } from '../components/motion/hooks'
+import { projectPhoto, sitePhotos } from '../data/sitePhotos'
+import p1 from '../assets/projects/p1 (1).jpg'
 
 const PROJECT_TABS = [
   { key: 'All', label: 'All' },
@@ -72,7 +74,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <PageHero title="Projects" description="A portfolio of civil engineering and infrastructure works delivered with technical discipline, operational focus, and quality-led execution." breadcrumb="Projects" />
+      <PageHero title="Projects" description="A portfolio of civil engineering and infrastructure works delivered with technical discipline, operational focus, and quality-led execution." breadcrumb="Projects" image={sitePhotos.conveyorTrench} />
 
       <section className="bg-white py-16 md:py-20">
         <div className="section-shell">
@@ -118,8 +120,18 @@ export default function ProjectsPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2, ease: 'easeOut' } }}
                   transition={{ duration: 0.35, ease: EASE_OUT, layout: { type: 'spring', stiffness: 320, damping: 34 } }}
-                  className="rounded-3xl border border-slate-200 bg-concrete p-5 shadow-soft"
+                  className="group overflow-hidden rounded-3xl border border-slate-200 bg-concrete p-5 shadow-soft transition-shadow duration-300 hover:shadow-[0_24px_50px_rgba(5,7,11,0.16)]"
                 >
+                  <div className="relative -mx-5 -mt-5 mb-5 h-52 overflow-hidden bg-obsidian">
+                    <img
+                      src={projectPhoto(project, p1).src}
+                      alt={projectPhoto(project, p1).alt}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-obsidian/70 to-transparent" />
+                  </div>
                   <div className="mb-4 flex items-center justify-between gap-3">
                     <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-sand">{project.category}</span>
                     <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-navy">{project.is_ongoing ? 'Ongoing' : 'Completed'}</span>

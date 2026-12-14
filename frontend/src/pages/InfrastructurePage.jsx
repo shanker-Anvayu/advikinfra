@@ -8,8 +8,13 @@ import { AnimatePresence, motion } from 'motion/react'
 import TabBar from '../components/motion/TabBar'
 import AutoHeight from '../components/motion/AutoHeight'
 import CountUp from '../components/motion/CountUp'
-import { Reveal, Stagger, StaggerItem } from '../components/motion/Reveal'
+import { ClipReveal, Reveal, Stagger, StaggerItem } from '../components/motion/Reveal'
 import { EASE_OUT } from '../components/motion/hooks'
+import BlueprintLayerExplorer from '../components/infra/BlueprintLayerExplorer'
+import { fleetPhotos, sitePhotos } from '../data/sitePhotos'
+
+// Captions are names from the equipment catalog shown in each photo.
+const fleetCaptions = ['Concrete Boom Placer', 'Transit Mixer Truck', 'Trailer', 'Dumper Truck (HCV)']
 
 const iconMap = {
   Truck,
@@ -56,7 +61,7 @@ export default function InfrastructurePage() {
 
   return (
     <>
-      <PageHero title="Infrastructure & Equipment" description="A strong resource base built around industrial execution, machinery capability, and project-ready operational support." breadcrumb="Infrastructure" />
+      <PageHero title="Infrastructure & Equipment" description="A strong resource base built around industrial execution, machinery capability, and project-ready operational support." breadcrumb="Infrastructure" image={sitePhotos.equipmentFleet} />
 
       <section className="section-shell py-16 md:py-20">
         <Reveal>
@@ -83,6 +88,10 @@ export default function InfrastructurePage() {
             )
           })}
         </Stagger>
+
+        <div className="mt-14">
+          <BlueprintLayerExplorer />
+        </div>
       </section>
 
       <section className="bg-white py-16 md:py-20">
@@ -94,6 +103,16 @@ export default function InfrastructurePage() {
               description="Adhvik Infra Projects Pvt Ltd operates with a strong equipment and resource base that supports efficient execution, rapid mobilization, and field-ready project support."
             />
           </Reveal>
+
+          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {fleetPhotos.map((photo, index) => (
+              <ClipReveal key={photo.src} className="group relative h-40 overflow-hidden rounded-2xl bg-obsidian md:h-56" delay={index * 0.08}>
+                <img src={photo.src} alt={photo.alt} className="h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-105 group-hover:opacity-100" loading="lazy" decoding="async" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 right-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white md:text-[11px]">{fleetCaptions[index]}</span>
+              </ClipReveal>
+            ))}
+          </div>
 
           <TabBar
             tabs={equipmentCategories.map((category) => ({ key: category, label: category }))}

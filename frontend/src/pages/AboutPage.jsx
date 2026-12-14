@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
-import p3 from '../assets/projects/p3 (1).jpg'
+import { sitePhotos } from '../data/sitePhotos'
 import { businessGrowthTrend, companyProfile, expertise, strengths, stats } from '../data/siteContent'
 import StatValue from '../components/StatValue'
 import WordLightUp from '../components/motion/WordLightUp'
@@ -45,14 +45,15 @@ export default function AboutPage() {
         title="About Adhvik Infra Projects Pvt Ltd"
         description="A disciplined civil and infrastructure contracting partner delivering quality-driven execution across industrial, commercial, residential, and power-sector projects."
         breadcrumb="About"
+        image={sitePhotos.siteTeam}
       />
 
       <section className="section-shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
           <ClipReveal className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50 shadow-soft">
             <SettleImage
-              src={p3}
-              alt="Adhvik Infra Projects infrastructure work"
+              src={sitePhotos.controlBuilding.src}
+              alt={sitePhotos.controlBuilding.alt}
               className="h-full min-h-[420px] w-full object-cover object-center"
               loading="lazy"
               decoding="async"
@@ -196,15 +197,15 @@ export default function AboutPage() {
             >
               <defs>
                 <linearGradient id="growth-fill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#C96B3C" stopOpacity="0.32" />
-                  <stop offset="100%" stopColor="#C96B3C" stopOpacity="0.02" />
+                  <stop offset="0%" stopColor="#EA580C" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="#EA580C" stopOpacity="0.02" />
                 </linearGradient>
               </defs>
               {[55, 110, 165, 220].map((y) => (
                 <line key={y} x1="72" x2="650" y1={y} y2={y} stroke="#E2E8F0" strokeDasharray="5 7" />
               ))}
               <motion.polygon points={growthArea} fill="url(#growth-fill)" variants={growthVariants.area} />
-              <motion.polyline points={growthLine} fill="none" stroke="#C96B3C" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" variants={growthVariants.line} />
+              <motion.polyline points={growthLine} fill="none" stroke="#EA580C" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" variants={growthVariants.line} />
               {growthPoints.map((point, index) => (
                 <g key={point.label}>
                   <motion.circle
@@ -212,7 +213,7 @@ export default function AboutPage() {
                     cy={point.y}
                     r="10"
                     fill="white"
-                    stroke="#C96B3C"
+                    stroke="#EA580C"
                     strokeWidth="5"
                     custom={index}
                     variants={growthVariants.point}

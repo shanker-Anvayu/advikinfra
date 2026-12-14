@@ -1,33 +1,49 @@
-import { motion, useReducedMotion } from 'motion/react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { MaskLine } from './motion/Reveal'
-import { EASE_OUT, useEnterDelay } from './motion/hooks'
+import { EASE_OUT, useEnterDelay, useIsDesktop } from './motion/hooks'
+import { sitePhotos } from '../data/sitePhotos'
 
-export default function PageHero({ title, description, breadcrumb = 'Home' }) {
+/** Dark architectural banner shared by every inner route: site photo, blueprint grid, masked display title. */
+export default function PageHero({ title, description, breadcrumb = 'Home', image = sitePhotos.railYard }) {
   const reduce = useReducedMotion()
+  const isDesktop = useIsDesktop()
   const enterDelay = useEnterDelay()
+  const { scrollY } = useScroll()
+  const imageY = useTransform(scrollY, [0, 600], ['0%', '20%'])
   const fade = (delay) => ({
-    initial: reduce ? false : { opacity: 0, y: 10 },
+    initial: reduce ? false : { opacity: 0, y: 12 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.6, delay: enterDelay + delay, ease: EASE_OUT },
+    transition: { duration: 0.7, delay: enterDelay + delay, ease: EASE_OUT },
   })
+  const long = String(title || '').length > 48
 
   return (
-    <section className="relative overflow-hidden bg-[#F8F7F4] py-20 text-[#252525]">
-      <div className="absolute inset-0 bg-hero-grid bg-[size:36px_36px] opacity-20" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(184,155,94,0.12),transparent_38%)]" />
+    <section className="relative isolate overflow-hidden bg-obsidian pb-16 pt-36 text-white md:pb-24 md:pt-44">
+      <motion.div className="absolute inset-0" style={isDesktop && !reduce ? { y: imageY } : undefined}>
+        <img src={image.src} alt="" className="h-full w-full object-cover opacity-45 animate-slow-zoom" decoding="async" />
+      </motion.div>
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#05070B_10%,rgba(5,7,11,0.6)_60%,rgba(5,7,11,0.35)_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-blueprint bg-[size:56px_56px]" />
       <motion.div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#D6D3CE]"
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-ember"
         initial={reduce ? false : { scaleX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={{ duration: 1.1, delay: enterDelay + 0.1, ease: EASE_OUT }}
+        transition={{ duration: 1.2, delay: enterDelay + 0.1, ease: EASE_OUT }}
       />
       <div className="section-shell relative">
-        <motion.div className="text-xs font-semibold uppercase tracking-[0.28em] text-sand" {...fade(0)}>{breadcrumb}</motion.div>
-        <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight text-[#252525] md:text-5xl">
+        <motion.div className="eyebrow flex items-center gap-3 text-ember" {...fade(0)}>
+          <span aria-hidden="true" className="h-px w-8 bg-ember" />
+          {breadcrumb}
+        </motion.div>
+        <h1 className={`mt-5 max-w-5xl font-display font-extrabold uppercase leading-[0.95] tracking-[-0.02em] text-white ${long ? 'text-[clamp(2rem,3.6vw,3.25rem)]' : 'text-[clamp(3rem,6.5vw,6rem)] leading-[0.9]'}`}>
           <MaskLine delay={0.05}>{title}</MaskLine>
         </h1>
-        {description && <motion.p className="mt-5 max-w-2xl text-base leading-7 text-[#64748B] md:text-lg" {...fade(0.2)}>{description}</motion.p>}
+        {description && (
+          <motion.p className="mt-6 max-w-2xl text-base leading-7 text-white/75 md:text-lg" {...fade(0.2)}>
+            {description}
+          </motion.p>
+        )}
       </div>
     </section>
   )

@@ -1,8 +1,10 @@
-import { useLayoutEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useState } from 'react'
 import { useLocation, useNavigationType, useOutlet } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'motion/react'
 import Navbar from './Navbar'
 import Footer from './Footer'
+import Preloader from './Preloader'
+import { PRELOADER_DRAW, shouldRunPreloader } from './motion/preloaderState'
 import { EASE_IN_OUT, EASE_OUT, EnterDelayContext } from './motion/hooks'
 
 const WIPE_DURATION = 0.75
@@ -16,17 +18,17 @@ function FrozenOutlet() {
   return frozen
 }
 
-function PageFrame({ wipe, restoreY }) {
+function PageFrame({ wipe, restoreY, introDelay }) {
   useLayoutEffect(() => {
     window.scrollTo({ top: restoreY, left: 0, behavior: 'instant' })
   }, [restoreY])
 
   return (
-    <EnterDelayContext.Provider value={wipe ? CONTENT_DELAY : 0}>
+    <EnterDelayContext.Provider value={wipe ? CONTENT_DELAY : introDelay}>
       {wipe && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-40 bg-sand"
+          className="pointer-events-none fixed inset-0 z-40 bg-ember"
           initial={{ clipPath: 'inset(0% 100% 0% 0%)' }}
           animate={{ clipPath: ['inset(0% 100% 0% 0%)', 'inset(0% 0% 0% 0%)', 'inset(0% 0% 0% 100%)'] }}
           transition={{ duration: WIPE_DURATION, times: [0, 0.42, 1], ease: EASE_IN_OUT }}
@@ -52,6 +54,9 @@ export default function Layout() {
   const reduce = useReducedMotion()
   const [navCount, setNavCount] = useState(0)
   const [prevPath, setPrevPath] = useState(location.pathname)
+  const [showPreloader, setShowPreloader] = useState(shouldRunPreloader)
+  const [introDelay] = useState(() => (showPreloader ? PRELOADER_DRAW : 0))
+  const hidePreloader = useCallback(() => setShowPreloader(false), [])
 
   if (location.pathname !== prevPath) {
     setPrevPath(location.pathname)
@@ -71,11 +76,13 @@ export default function Layout() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-concrete text-charcoal">
+      <div className="min-h-screen bg-obsidian text-charcoal">
+        {showPreloader && <Preloader onDone={hidePreloader} />}
         <Navbar />
-        <main>
+        {/* Content panel lifts away at the end of the page to unveil the sticky footer curtain beneath it. */}
+        <main className="relative z-10 min-h-screen rounded-b-[2rem] bg-concrete shadow-[0_40px_80px_rgba(0,0,0,0.45)] [overflow:clip] md:rounded-b-[3rem]">
           <AnimatePresence mode="wait">
-            <PageFrame key={location.pathname} wipe={wipe} restoreY={restoreY} />
+            <PageFrame key={location.pathname} wipe={wipe} restoreY={restoreY} introDelay={navCount === 0 ? introDelay : 0} />
           </AnimatePresence>
         </main>
         <Footer />

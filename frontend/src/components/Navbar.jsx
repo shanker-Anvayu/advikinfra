@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react'
 import { navItems } from '../data/siteContent'
 import advikInfraLogo from '../assets/advik-infra-logo.png'
@@ -13,11 +13,13 @@ function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-sand"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-ember"
       style={{ scaleX: reduce ? scrollYProgress : smooth }}
     />
   )
 }
+
+const isItemActive = (pathname, path) => (path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(`${path}/`))
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -44,103 +46,92 @@ export default function Navbar() {
   }, [isOpen])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#D6D3CE]/80 bg-[#F8F7F4]/95 lg:bg-[#F8F7F4]/90 lg:backdrop-blur-xl">
-      <div className="section-shell flex items-center justify-between gap-4 py-3.5">
-        <Link to="/" className="flex items-center" aria-label="Adhvik Infra Projects home">
-          <img
-            src={advikInfraLogo}
-            alt="Adhvik Infra Projects Pvt Ltd"
-            className="h-11 w-auto max-w-[210px] object-contain sm:h-12 lg:h-14"
-          />
-        </Link>
-
-        <nav className="hidden items-center gap-7 lg:flex">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              className={({ isActive }) =>
-                `relative py-1 text-sm font-medium transition-colors ${
-                  isActive || (location.pathname === '/' && item.path === '/')
-                    ? 'text-sand'
-                    : 'text-[#252525] hover:text-sand'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {item.label}
-                  {(isActive || (location.pathname === '/' && item.path === '/')) && (
-                    <motion.span
-                      layoutId="nav-underline"
-                      className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-sand"
-                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-                    />
-                  )}
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="hidden lg:block">
-          <Link
-            to="/contact"
-            className="inline-flex items-center rounded-md bg-sand px-5 py-3 text-sm font-semibold text-white transition hover:bg-copper active:scale-[0.97]"
-          >
-            Get in Touch
+    <>
+      <ScrollProgress />
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+        <div className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-white/15 bg-black/85 p-1.5 pl-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.35)] backdrop-blur-md">
+          <Link to="/" className="flex shrink-0 items-center rounded-full bg-white px-3.5 py-1.5 sm:px-4" aria-label="Adhvik Infra Projects home">
+            <img src={advikInfraLogo} alt="Adhvik Infra Projects Pvt Ltd" className="h-7 w-auto max-w-[150px] object-contain sm:h-8 sm:max-w-[170px]" />
           </Link>
-        </div>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
-          className="inline-flex items-center justify-center rounded-md border border-[#D6D3CE] bg-white p-2 text-[#252525] lg:hidden"
-          onClick={() => setIsOpen((open) => !open)}
-        >
-          {isOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="mobile-drawer"
-            className="overflow-hidden border-t border-[#D6D3CE] bg-white lg:hidden"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.32, ease: EASE_OUT }}
-          >
-            <div className="section-shell flex max-h-[calc(100dvh-80px)] flex-col gap-2 overflow-y-auto py-4">
-              {navItems.map((item) => (
+          <nav className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => {
+              const active = isItemActive(location.pathname, item.path)
+              return (
                 <NavLink
                   key={item.path}
                   to={item.path}
-                  className={({ isActive }) =>
-                    `rounded-md px-3 py-2 text-sm font-medium ${
-                      isActive ? 'bg-sand text-white' : 'text-[#252525] hover:bg-[#E7E5E1]'
-                    }`
-                  }
+                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${active ? 'text-black' : 'text-white/70 hover:text-white'}`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="dock-active-pill"
+                      className="absolute inset-0 rounded-full bg-white"
+                      transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                    />
+                  )}
+                  <span className="relative">{item.label}</span>
+                </NavLink>
+              )
+            })}
+          </nav>
+
+          <div className="flex items-center gap-1.5">
+            <Link
+              to="/contact"
+              className="group hidden items-center gap-1.5 rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#c2410c] active:scale-[0.97] sm:inline-flex"
+            >
+              Get in Touch
+              <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+            <button
+              type="button"
+              aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white lg:hidden"
+              onClick={() => setIsOpen((open) => !open)}
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              key="mobile-drawer"
+              className="pointer-events-auto mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-white/15 bg-black/95 lg:hidden"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.28, ease: EASE_OUT }}
+            >
+              <div className="flex max-h-[calc(100dvh-96px)] flex-col gap-1 overflow-y-auto p-3">
+                {navItems.map((item, index) => (
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-medium ${isActive ? 'bg-white text-black' : 'text-white/80 hover:bg-white/10'}`
+                    }
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.label}
+                    <span className="font-mono text-[11px] opacity-50">0{index + 1}</span>
+                  </NavLink>
+                ))}
+                <Link
+                  to="/contact"
+                  className="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-ember px-4 py-3.5 text-sm font-semibold text-white"
                   onClick={() => setIsOpen(false)}
                 >
-                  {item.label}
-                </NavLink>
-              ))}
-              <Link
-                to="/contact"
-                className="mt-2 inline-flex items-center justify-center rounded-md bg-sand px-4 py-3 text-sm font-semibold text-white"
-                onClick={() => setIsOpen(false)}
-              >
-                Get in Touch
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <ScrollProgress />
-    </header>
+                  Get in Touch <ArrowUpRight size={16} />
+                </Link>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
   )
 }

@@ -7,6 +7,7 @@ import { companyProfile } from '../data/siteContent'
 import { submitContactForm } from '../lib/supabase'
 import { Reveal, Stagger, StaggerItem } from '../components/motion/Reveal'
 import { EASE_OUT } from '../components/motion/hooks'
+import { sitePhotos } from '../data/sitePhotos'
 
 const initialForm = {
   name: '',
@@ -108,22 +109,22 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero title="Contact Us" description="Connect with Adhvik Infra Projects Pvt Ltd for project consultations, infrastructure planning, and civil contracting discussions." breadcrumb="Contact" />
+      <PageHero title="Contact Us" description="Connect with Adhvik Infra Projects Pvt Ltd for project consultations, infrastructure planning, and civil contracting discussions." breadcrumb="Contact" image={sitePhotos.pedestals} />
 
       <section className="section-shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
-          <Stagger className="space-y-6" stagger={0.1}>
-            <StaggerItem className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+          <Stagger className="space-y-4 self-start rounded-[2rem] bg-obsidian p-4 text-white shadow-[0_30px_60px_rgba(5,7,11,0.25)] sm:p-6" stagger={0.1}>
+            <StaggerItem className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
               <div className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-sand">Get in touch</div>
-              <h2 className="text-3xl font-black tracking-tight text-navy">Let’s discuss your next infrastructure requirement</h2>
+              <h2 className="font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-white">Let’s discuss your next infrastructure requirement</h2>
             </StaggerItem>
 
-            <StaggerItem className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
-              <div className="space-y-5 text-sm text-slate-600">
+            <StaggerItem className="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+              <div className="space-y-4 text-sm text-white/70">
                 {contactDetails.map((item) => {
                   const Icon = item.icon
                   return (
-                    <div key={item.label} className="rounded-2xl border border-slate-200 bg-concrete p-4">
+                    <div key={item.label} className="rounded-2xl border border-white/10 bg-black/40 p-4 transition-colors hover:border-ember/50">
                       <div className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-sand">
                         <Icon size={16} />
                         {item.label}
@@ -132,11 +133,11 @@ export default function ContactPage() {
                         {item.value.map((entry) => (
                           <div key={entry}>
                             {item.label === 'Website' ? (
-                              <a href={item.href(entry)} target="_blank" rel="noreferrer" className="link-underline text-base font-medium text-navy hover:text-[#0d3f66]">
+                              <a href={item.href(entry)} target="_blank" rel="noreferrer" className="link-underline break-all text-base font-medium text-white hover:text-ember">
                                 {entry}
                               </a>
                             ) : (
-                              <a href={item.href(entry)} className="link-underline text-base font-medium text-navy hover:text-[#0d3f66]">
+                              <a href={item.href(entry)} className="link-underline break-all text-base font-medium text-white hover:text-ember">
                                 {entry}
                               </a>
                             )}
@@ -149,7 +150,7 @@ export default function ContactPage() {
               </div>
             </StaggerItem>
 
-            <StaggerItem className="rounded-3xl border border-[#D6D3CE] bg-[#252525] p-7 text-white shadow-soft">
+            <StaggerItem className="rounded-3xl border border-ember/40 bg-ember/10 p-6 text-white">
               <div className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-sand">
                 <MapPin size={16} />
                 Registered Office
@@ -158,11 +159,11 @@ export default function ContactPage() {
             </StaggerItem>
           </Stagger>
 
-          <Reveal className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft" delay={0.15}>
+          <Reveal className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-soft sm:p-8" delay={0.15}>
             <div className="mb-6 flex items-center justify-between gap-4">
               <div>
                 <div className="mb-2 text-xs font-semibold uppercase tracking-[0.28em] text-sand">Send an inquiry</div>
-                <h3 className="text-2xl font-black text-navy">Request a project consultation</h3>
+                <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight text-ink">Request a project consultation</h3>
               </div>
               <div className="hidden h-12 w-12 items-center justify-center rounded-xl bg-concrete text-navy md:flex">
                 <Building2 size={22} />
@@ -214,7 +215,7 @@ export default function ContactPage() {
                 )}
               </AnimatePresence>
 
-              <button type="submit" disabled={loading} className="inline-flex items-center gap-2 overflow-hidden rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#071f2d] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="submit" disabled={loading} className="inline-flex items-center gap-2 overflow-hidden rounded-full bg-ember px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#c2410c] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={loading ? 'sending' : 'idle'}
@@ -235,15 +236,15 @@ export default function ContactPage() {
       </section>
 
       <section className="section-shell pb-20">
-        <Reveal className="rounded-md border border-slate-200 bg-concrete p-7 shadow-soft">
+        <Reveal className="rounded-[2rem] bg-obsidian p-6 text-white md:p-8">
           <div className="grid gap-6 md:grid-cols-[1fr_0.9fr] md:items-center">
             <div>
               <div className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-sand">Location area</div>
-              <h3 className="text-2xl font-black text-navy">Registered office in Hyderabad</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-600">Our registered office is located in Ameerpet, Hyderabad. The map below shows the exact area and address for project coordination and client meetings.</p>
+              <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white md:text-4xl">Registered office in Hyderabad</h3>
+              <p className="mt-3 text-sm leading-7 text-white/70">Our registered office is located in Ameerpet, Hyderabad. The map below shows the exact area and address for project coordination and client meetings.</p>
             </div>
-            <div className="rounded-md border border-slate-200 bg-white p-3">
-              <div className="mb-3 flex items-center gap-3 text-slate-700">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
+              <div className="mb-3 flex items-center gap-3 text-white/80">
                 <MapPin size={20} className="text-sand" />
                 <span className="text-sm font-semibold uppercase tracking-[0.2em]">Hyderabad, Telangana</span>
               </div>

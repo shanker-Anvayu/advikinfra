@@ -6,6 +6,7 @@ import SectionHeader from '../components/SectionHeader'
 import { services } from '../data/siteContent'
 import { ArrowRight, Building2, ClipboardList, Droplets, HardHat, Landmark, Road } from 'lucide-react'
 import { Reveal, Stagger, StaggerItem } from '../components/motion/Reveal'
+import { sitePhotos } from '../data/sitePhotos'
 
 const iconMap = {
   Building2,
@@ -68,7 +69,7 @@ function DeliveryMilestones() {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero title="Our Services" description="Specialized civil engineering and infrastructure capabilities built around quality, reliability, and safe execution." breadcrumb="Services" />
+      <PageHero title="Our Services" description="Specialized civil engineering and infrastructure capabilities built around quality, reliability, and safe execution." breadcrumb="Services" image={sitePhotos.frameBuildingCrane} />
 
       <section className="section-shell py-16 md:py-20">
         <Reveal>
