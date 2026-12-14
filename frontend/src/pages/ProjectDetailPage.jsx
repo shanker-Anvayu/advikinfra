@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero'
 import p1 from '../assets/projects/p1 (1).jpg'
 import { fetchProjectBySlug } from '../lib/supabase'
 import { projectOverviewData } from '../data/siteContent'
+import { ClipReveal, Reveal, SettleImage, Stagger, StaggerItem } from '../components/motion/Reveal'
 
 export default function ProjectDetailPage() {
   const { slug } = useParams()
@@ -71,45 +72,45 @@ export default function ProjectDetailPage() {
         {error && <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</div>}
 
         <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
-            <img
+          <ClipReveal className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-soft">
+            <SettleImage
               src={project.image || project.image_url || defaultProjectImage}
               alt={project.project_name || project.title}
               className="h-[420px] w-full object-cover"
-              loading="lazy"
+              decoding="async"
             />
-          </div>
+          </ClipReveal>
 
-          <div className="space-y-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+          <Reveal className="space-y-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-soft" delay={0.1}>
             <div className="flex items-center gap-3">
               <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-navy">{project.is_ongoing ? 'Ongoing' : 'Completed'}</span>
               <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-600">{project.category || 'Infrastructure'}</span>
             </div>
 
-            <div className="space-y-3 text-sm text-slate-600">
-              <div className="flex items-center gap-3"><Users size={18} className="text-sand" /> <span><strong className="text-navy">Client:</strong> {project.client_name || 'Project Client'}</span></div>
-              <div className="flex items-center gap-3"><HardHat size={18} className="text-sand" /> <span><strong className="text-navy">Project:</strong> {project.project || project.location || 'India'}</span></div>
-              <div className="flex items-center gap-3"><MapPin size={18} className="text-sand" /> <span><strong className="text-navy">Location:</strong> {project.location || 'India'}</span></div>
-              <div className="flex items-center gap-3"><CalendarRange size={18} className="text-sand" /> <span><strong className="text-navy">Year:</strong> {project.year || 'N/A'}</span></div>
-            </div>
-          </div>
+            <Stagger className="space-y-3 text-sm text-slate-600" stagger={0.08} delay={0.2}>
+              <StaggerItem className="flex items-center gap-3" y={0} x={-8}><Users size={18} className="text-sand" /> <span><strong className="text-navy">Client:</strong> {project.client_name || 'Project Client'}</span></StaggerItem>
+              <StaggerItem className="flex items-center gap-3" y={0} x={-8}><HardHat size={18} className="text-sand" /> <span><strong className="text-navy">Project:</strong> {project.project || project.location || 'India'}</span></StaggerItem>
+              <StaggerItem className="flex items-center gap-3" y={0} x={-8}><MapPin size={18} className="text-sand" /> <span><strong className="text-navy">Location:</strong> {project.location || 'India'}</span></StaggerItem>
+              <StaggerItem className="flex items-center gap-3" y={0} x={-8}><CalendarRange size={18} className="text-sand" /> <span><strong className="text-navy">Year:</strong> {project.year || 'N/A'}</span></StaggerItem>
+            </Stagger>
+          </Reveal>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
-          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+        <Stagger className="mt-12 grid gap-8 lg:grid-cols-2" stagger={0.1}>
+          <StaggerItem className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
             <h3 className="text-2xl font-black text-navy">Scope of work</h3>
             <p className="mt-4 text-base leading-8 text-slate-600">{project.scope_of_work || project.description}</p>
-          </div>
+          </StaggerItem>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+          <StaggerItem className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
             <h3 className="text-2xl font-black text-navy">Project overview</h3>
             <p className="mt-4 text-base leading-8 text-slate-600">{project.description || project.scope_of_work}</p>
-          </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
 
         <div className="mt-10 flex justify-start">
-          <Link to="/projects" className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-navy">
-            <ArrowLeft size={16} /> Back to all projects
+          <Link to="/projects" className="group inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-navy transition hover:border-slate-300 active:scale-[0.97]">
+            <ArrowLeft size={16} className="transition-transform duration-300 group-hover:-translate-x-1" /> Back to all projects
           </Link>
         </div>
       </section>

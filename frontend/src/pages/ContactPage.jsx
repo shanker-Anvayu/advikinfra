@@ -1,9 +1,12 @@
-import { useMemo, useState } from 'react'
-import { ArrowRight, Mail, MapPin, Phone, Globe, Building2 } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowRight, Check, Mail, MapPin, Phone, Globe, Building2 } from 'lucide-react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import OfficeMap from '../components/OfficeMap'
 import { companyProfile } from '../data/siteContent'
 import { submitContactForm } from '../lib/supabase'
+import { Reveal, Stagger, StaggerItem } from '../components/motion/Reveal'
+import { EASE_OUT } from '../components/motion/hooks'
 
 const initialForm = {
   name: '',
@@ -18,6 +21,14 @@ export default function ContactPage() {
   const [status, setStatus] = useState({ type: '', message: '' })
   const [loading, setLoading] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [justSent, setJustSent] = useState(false)
+  const reduce = useReducedMotion()
+
+  useEffect(() => {
+    if (!justSent) return undefined
+    const timer = window.setTimeout(() => setJustSent(false), 2600)
+    return () => window.clearTimeout(timer)
+  }, [justSent])
 
   const contactDetails = useMemo(
     () => [
@@ -91,6 +102,7 @@ export default function ContactPage() {
 
     if (result.ok) {
       setForm(initialForm)
+      setJustSent(true)
     }
   }
 
@@ -100,13 +112,13 @@ export default function ContactPage() {
 
       <section className="section-shell py-16 md:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr]">
-          <div className="space-y-6">
-            <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+          <Stagger className="space-y-6" stagger={0.1}>
+            <StaggerItem className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
               <div className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-sand">Get in touch</div>
               <h2 className="text-3xl font-black tracking-tight text-navy">Let’s discuss your next infrastructure requirement</h2>
-            </div>
+            </StaggerItem>
 
-            <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+            <StaggerItem className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
               <div className="space-y-5 text-sm text-slate-600">
                 {contactDetails.map((item) => {
                   const Icon = item.icon
@@ -120,11 +132,11 @@ export default function ContactPage() {
                         {item.value.map((entry) => (
                           <div key={entry}>
                             {item.label === 'Website' ? (
-                              <a href={item.href(entry)} target="_blank" rel="noreferrer" className="text-base font-medium text-navy hover:text-[#0d3f66]">
+                              <a href={item.href(entry)} target="_blank" rel="noreferrer" className="link-underline text-base font-medium text-navy hover:text-[#0d3f66]">
                                 {entry}
                               </a>
                             ) : (
-                              <a href={item.href(entry)} className="text-base font-medium text-navy hover:text-[#0d3f66]">
+                              <a href={item.href(entry)} className="link-underline text-base font-medium text-navy hover:text-[#0d3f66]">
                                 {entry}
                               </a>
                             )}
@@ -135,18 +147,18 @@ export default function ContactPage() {
                   )
                 })}
               </div>
-            </div>
+            </StaggerItem>
 
-            <div className="rounded-3xl border border-[#D6D3CE] bg-[#252525] p-7 text-white shadow-soft">
+            <StaggerItem className="rounded-3xl border border-[#D6D3CE] bg-[#252525] p-7 text-white shadow-soft">
               <div className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-sand">
                 <MapPin size={16} />
                 Registered Office
               </div>
               <p className="text-sm leading-8 text-slate-200">{companyProfile.registeredOffice}</p>
-            </div>
-          </div>
+            </StaggerItem>
+          </Stagger>
 
-          <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft">
+          <Reveal className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft" delay={0.15}>
             <div className="mb-6 flex items-center justify-between gap-4">
               <div>
                 <div className="mb-2 text-xs font-semibold uppercase tracking-[0.28em] text-sand">Send an inquiry</div>
@@ -159,49 +171,71 @@ export default function ContactPage() {
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid gap-5 md:grid-cols-2">
-                <label className="block">
-                  <span className="mb-2 block text-sm font-medium text-slate-700">Name *</span>
+                <label className="group block">
+                  <span className="mb-2 block text-sm font-medium text-slate-700 transition duration-200 group-focus-within:-translate-y-0.5 group-focus-within:text-sand">Name *</span>
                   <input name="name" value={form.name} onChange={handleChange} required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 outline-none transition focus:border-navy focus:bg-white" placeholder="Your name" />
                 </label>
 
-                <label className="block">
-                  <span className="mb-2 block text-sm font-medium text-slate-700">Email *</span>
+                <label className="group block">
+                  <span className="mb-2 block text-sm font-medium text-slate-700 transition duration-200 group-focus-within:-translate-y-0.5 group-focus-within:text-sand">Email *</span>
                   <input type="email" name="email" value={form.email} onChange={handleChange} required className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 outline-none transition focus:border-navy focus:bg-white" placeholder="you@example.com" />
                 </label>
 
-                <label className="block">
-                  <span className="mb-2 block text-sm font-medium text-slate-700">Phone</span>
+                <label className="group block">
+                  <span className="mb-2 block text-sm font-medium text-slate-700 transition duration-200 group-focus-within:-translate-y-0.5 group-focus-within:text-sand">Phone</span>
                   <input name="phone" value={form.phone} onChange={handleChange} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 outline-none transition focus:border-navy focus:bg-white" placeholder="+91 ..." />
                 </label>
 
-                <label className="block">
-                  <span className="mb-2 block text-sm font-medium text-slate-700">Company</span>
+                <label className="group block">
+                  <span className="mb-2 block text-sm font-medium text-slate-700 transition duration-200 group-focus-within:-translate-y-0.5 group-focus-within:text-sand">Company</span>
                   <input name="company" value={form.company} onChange={handleChange} className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 outline-none transition focus:border-navy focus:bg-white" placeholder="Your company" />
                 </label>
               </div>
 
-              <label className="block">
-                <span className="mb-2 block text-sm font-medium text-slate-700">Message *</span>
+              <label className="group block">
+                <span className="mb-2 block text-sm font-medium text-slate-700 transition duration-200 group-focus-within:-translate-y-0.5 group-focus-within:text-sand">Message *</span>
                 <textarea name="message" value={form.message} onChange={handleChange} required rows="6" className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 outline-none transition focus:border-navy focus:bg-white" placeholder="Tell us about your infrastructure or construction requirement" />
               </label>
 
-              {status.message && (
-                <div className={`rounded-xl border px-4 py-3 text-sm ${status.type === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
-                  {status.message}
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {status.message && (
+                  <motion.div
+                    key={status.type + status.message}
+                    className="overflow-hidden"
+                    initial={reduce ? false : { height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: EASE_OUT }}
+                  >
+                    <div role="status" className={`rounded-xl border px-4 py-3 text-sm ${status.type === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-red-200 bg-red-50 text-red-800'}`}>
+                      {status.message}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-              <button type="submit" disabled={loading} className="inline-flex items-center gap-2 rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#071f2d] disabled:cursor-not-allowed disabled:opacity-70">
-                {loading ? 'Sending inquiry...' : 'Send Inquiry'}
-                {!loading && <ArrowRight size={16} />}
+              <button type="submit" disabled={loading} className="inline-flex items-center gap-2 overflow-hidden rounded-md bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#071f2d] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-70">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.span
+                    key={loading ? 'sending' : 'idle'}
+                    className="inline-flex items-center gap-2"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT }}
+                  >
+                    {loading ? 'Sending inquiry...' : 'Send Inquiry'}
+                    {!loading && (justSent ? <Check size={16} /> : <ArrowRight size={16} />)}
+                  </motion.span>
+                </AnimatePresence>
               </button>
             </form>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="section-shell pb-20">
-        <div className="rounded-md border border-slate-200 bg-concrete p-7 shadow-soft">
+        <Reveal className="rounded-md border border-slate-200 bg-concrete p-7 shadow-soft">
           <div className="grid gap-6 md:grid-cols-[1fr_0.9fr] md:items-center">
             <div>
               <div className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-sand">Location area</div>
@@ -216,7 +250,7 @@ export default function ContactPage() {
               <OfficeMap />
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   )
